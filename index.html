@@ -1,32 +1,27 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta name="digital-minzhen" content="43c112c136b3">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Digital Minzhen</title>
-<meta name="description" content="点一点蓝色像素分身，和 Minzhen 聊聊她的交互实验。">
-<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#19289d">
-<link rel="icon" href="lily.webp">
-<link rel="preload" href="lily.webp" as="image" fetchpriority="high">
+<meta name="description" content="Meet Minzhen’s pixel double. Pick a question or ask your own.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%231c2c99' d='M0 4h10v5h5v5H0zm25 5h5V4h10v10H25zM0 16h10v9H0zm15 0h10v5H15zm15 0h10v9H30zM0 27h10v9H0zm30 0h10v9H30z'/%3E%3C/svg%3E">
 <link rel="preload" href="terminal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=digital3">
-<script type="module" src="app.js?v=digital3"></script>
+<link rel="stylesheet" href="style.css?v=2b99c6a9e6ac">
+<script defer src="app.js?v=e9788c2b4572"></script>
+<link rel="preload" href="ink.bin?v=1cbbb8c19680" as="fetch" crossorigin>
 </head>
 <body>
 <header>
- <button class="logotype" data-go="home" aria-label="Digital Minzhen"><b>MINZHEN</b><small>DIGITAL</small></button>
- <nav>
-  <button data-go="talk" data-zh="对话">Talk</button>
-  <button data-go="archive" data-zh="档案">Archive</button>
-  <button data-go="work" data-zh="作品">Work</button>
-  <button data-go="about"><span data-zh="关于">About</span><i class="aim"></i></button>
- </nav>
  <button id="lang" aria-label="切换为中文"><span class="turn">↳</span><span lang="en">EN</span><i>/</i><span lang="zh">中</span></button>
 </header>
 <main id="indigo">
 <section id="meet" class="chapter" aria-label="Conversation">
- <h2 class="pixel-name" aria-label="Digital Minzhen">
+ <h1 class="pixel-name" aria-label="Digital Minzhen">
     <svg viewBox="0 0 686 80" shape-rendering="crispEdges" aria-hidden="true"><path transform="translate(0 0)" d="M0 0H72V12H86V25H0Z M0 28H29V53H0Z M57 28H86V53H57Z M0 56H86V68H72V80H0Z"/>
 <path transform="translate(100 0)" d="M0 0H86V25H0Z M29 28H57V53H29Z M0 56H86V80H0Z"/>
 <path transform="translate(200 0)" d="M14 0H86V25H0V12H14Z M0 28H29V53H0Z M43 28H86V53H57V40H43Z M0 56H86V80H14V68H0Z"/>
@@ -41,9 +36,9 @@
 <path transform="translate(444 0)" d="M0 0H29V25H0Z M57 0H86V25H57Z M0 28H29V40H57V28H86V53H0Z M0 56H29V80H0Z M57 56H86V80H57Z"/>
 <path transform="translate(544 0)" d="M0 0H86V25H0Z M0 28H29V40H57V53H0Z M0 56H29V68H86V80H0Z"/>
 <path transform="translate(644 0)" d="M0 0H29V12H43V25H0Z M72 0H101V25H72Z M0 28H29V53H0Z M30 28H57V40H71V53H44V41H30Z M72 28H101V53H72Z M0 56H29V80H0Z M58 56H101V80H72V68H58Z"/></svg>
- </h2>
+ </h1>
  <div class="figure-area">
-  <div id="portrait">
+  <div id="portrait" role="button" aria-label="Say hello to Minzhen" tabindex="0">
    <canvas id="screen" width="1456" height="1148" aria-hidden="true"></canvas>
   </div>
  </div>
@@ -81,62 +76,8 @@
  </svg><span class="submit" aria-hidden="true">→</span><span class="stop" aria-hidden="true">■</span></button>
   </form>
  </div>
- <button id="talk" aria-checked="false" hidden></button>
 </section>
-<section id="statement" class="chapter">
- <div class="flag" data-zh="关于我">About me</div>
- <h2><span data-zh="我喜欢做">I make</span> <canvas data-object="knot"></canvas> <span data-zh="小东西，">things,</span><br><span data-zh="举起相机">take</span> <canvas data-object="camera"></canvas> <span data-zh="拍照，">pictures,</span><br><span data-zh="也喜欢留下">and keep the</span> <canvas data-object="film"></canvas> <span data-zh="花絮。">outtakes.</span></h2>
-</section>
-<section id="archive" class="chapter">
- <div class="archive-label">
-  <div class="flag" data-zh="两个片段">Two fragments</div>
-  <h2 data-zh="个人档案">Personal Archive</h2>
- </div>
- <div id="deck"></div>
-</section>
-<section id="work" class="chapter">
- <div class="intro">
-  <div class="flag" data-zh="作品集">Portfolio</div>
-  <h2><span data-zh="项目">Selected</span><br><span data-zh="选集">Work</span></h2>
-  <p data-zh="一张脸，一支麦克风，十六个问题。">A face, a microphone and sixteen questions.</p>
- </div>
- <div id="works"></div>
-</section>
-<section id="about" class="chapter">
- <div class="last-word">
-  <div class="flag" data-zh="数字分身">Digital Minzhen</div>
-  <h2 data-zh="现在，轮到你了。">Now, over to you.</h2>
-  <div class="controls">
-   <button class="positive" data-go="talk"><i class="aim"></i><span data-zh="聊一聊">Start a chat</span></button>
-   <button data-go="home"><span class="turn">↳</span><span data-zh="回到开头">Back to top</span></button>
-  </div>
- </div>
- <canvas width="1560" height="492" aria-hidden="true" id="frieze"></canvas>
-</section>
-<canvas id="waves" aria-hidden="true"></canvas>
-<section id="home" class="chapter">
- <div class="illustration">
-   <img src="lily.webp" fetchpriority="high" alt="" draggable="false">
-   <div class="reflection"></div>
- </div>
- <button class="lens" data-go="talk" aria-label="Talk to Minzhen" tabindex="-1"></button>
- <div class="heading">
-  <div class="flag" data-zh="数字自画像">A digital self-portrait</div>
-  <h1><span data-zh="和数字分身">Talk to</span><br><span data-zh="Minzhen">Digital</span><br><span data-zh="聊聊">Minzhen</span></h1>
- </div>
- <div class="welcome">
-  <p data-zh="我们俩，一个出门拍照了，一个留在这里，陪你聊聊天。">One of us is out taking pictures.<br>The other is here with you.</p>
-  <div class="controls">
-   <button class="positive" data-go="talk"><i class="aim"></i><span data-zh="聊一聊">Start a chat</span></button>
-   <button data-go="archive"><span class="turn">↳</span><span data-zh="看档案">Explore</span></button>
-  </div>
- </div>
-</section>
-<canvas class="glare" aria-hidden="true"></canvas>
 </main>
-<dialog id="sheet" aria-labelledby="sheetTitle">
- <button id="close" aria-label="Close">×</button>
- <div id="inner"></div>
-</dialog>
 <dialog id="consent"></dialog>
-</body></html>
+</body>
+</html>
